@@ -1,0 +1,174 @@
+.flight-list {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.flight-list h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--white) 0%, var(--gray-300) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.loading,
+.error,
+.no-flights {
+    text-align: center;
+    padding: 4rem 2rem;
+    font-size: 1.2rem;
+    color: var(--gray-400);
+    background: var(--dark-light);
+    border-radius: 24px;
+    border: 1px solid rgba(99, 102, 241, 0.1);
+}
+
+.error {
+    color: var(--danger);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.flights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+.flight-card {
+    background: linear-gradient(145deg, var(--dark-light) 0%, rgba(30, 41, 59, 0.5) 100%);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    border-radius: 24px;
+    padding: 1.75rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.flight-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.flight-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 20px 60px -15px rgba(99, 102, 241, 0.3);
+}
+
+.flight-card:hover::before {
+    opacity: 1;
+}
+
+.flight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.flight-number {
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.flight-number::before {
+    content: '✈️';
+    font-size: 1.2rem;
+}
+
+.flight-price {
+    background: linear-gradient(135deg, var(--success) 0%, #059669 100%);
+    color: var(--white);
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.flight-route {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(99, 102, 241, 0.08);
+    border-radius: 16px;
+    margin-bottom: 1.25rem;
+    position: relative;
+}
+
+.source,
+.destination {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--white);
+    text-align: center;
+}
+
+.arrow {
+    color: var(--primary-light);
+    font-size: 1.5rem;
+    position: relative;
+}
+
+.arrow::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    right: -20px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    transform: translateY(-50%);
+    z-index: -1;
+}
+
+.flight-details {
+    display: flex;
+    justify-content: space-around;
+    padding-top: 0.5rem;
+}
+
+.detail {
+    text-align: center;
+    padding: 0.5rem;
+}
+
+.detail .label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.detail .value {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--gray-300);
+}
+
+@media (max-width: 768px) {
+    .flights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .flight-list h1 {
+        font-size: 2rem;
+    }
+}
